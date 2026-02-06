@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --blue: #5475E5; --blue-dark: #3B5AC2; --dark: #0a0e1a;
+        --dark-card: #111627; --white: #f0f2f8; --gray: #7a8299;
+        --green: #10B981; --amber: #F59E0B; --red: #EF4444;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { width:100%; height:100%; overflow:hidden; font-family:'Sora',sans-serif; background:var(--dark); }
+
+    .slide {
+        width:100%; height:100vh;
+        display:flex; flex-direction:column;
+        padding: 50px 80px 40px;
+        position:relative; overflow:hidden;
+    }
+
+    .header {
+        text-align:center;
+        margin-bottom: 32px;
+        animation: fadeUp 0.6s ease-out both;
+    }
+    .tag {
+        display:inline-flex; align-items:center; gap:8px;
+        padding: 6px 14px;
+        background: rgba(16,185,129,0.1);
+        border: 1px solid rgba(16,185,129,0.2);
+        border-radius: 100px;
+        font-size: 12px; font-weight: 600;
+        color: var(--green);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+    }
+    h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 800; color: var(--white);
+        letter-spacing: -0.02em;
+    }
+    h2 span { color: var(--blue); }
+
+    /* Architecture visual */
+    .arch-container {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 32px;
+        align-items: center;
+        animation: fadeUp 0.6s ease-out 0.15s both;
+    }
+
+    /* Logic block (90%) */
+    .logic-block {
+        background: var(--dark-card);
+        border: 2px solid rgba(16,185,129,0.2);
+        border-radius: 20px;
+        padding: 32px;
+        position: relative;
+    }
+    .logic-block::before {
+        content: '90%';
+        position: absolute; top: -14px; left: 24px;
+        background: var(--green);
+        color: #fff;
+        padding: 4px 14px;
+        border-radius: 100px;
+        font-size: 13px; font-weight: 700;
+        font-family: 'Space Mono', monospace;
+    }
+    .block-title {
+        font-size: 1.3rem; font-weight: 800;
+        color: var(--green);
+        margin-bottom: 6px;
+    }
+    .block-sub {
+        font-size: 0.85rem; color: var(--gray);
+        margin-bottom: 20px;
+    }
+    .logic-items {
+        display: flex; flex-direction: column; gap: 10px;
+    }
+    .l-item {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 16px;
+        background: rgba(16,185,129,0.06);
+        border: 1px solid rgba(16,185,129,0.1);
+        border-radius: 10px;
+        font-size: 0.85rem; color: var(--white);
+    }
+    .l-item .ico { font-size: 18px; flex-shrink: 0; color: var(--green); display: flex; align-items: center; }
+    .l-item strong { color: var(--green); }
+
+    /* Arrow divider */
+    .arrow-divider {
+        display: flex; flex-direction: column;
+        align-items: center; gap: 12px;
+        color: var(--gray);
+    }
+    .arrow-line {
+        width: 2px; height: 60px;
+        background: linear-gradient(to bottom, rgba(84,117,229,0.3), rgba(84,117,229,0.05));
+    }
+    .arrow-circle {
+        width: 48px; height: 48px;
+        background: var(--dark-card);
+        border: 2px solid rgba(84,117,229,0.3);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px;
+        color: var(--blue);
+    }
+
+    /* AI block (10%) */
+    .ai-block {
+        background: var(--dark-card);
+        border: 2px solid rgba(84,117,229,0.2);
+        border-radius: 20px;
+        padding: 32px;
+        position: relative;
+    }
+    .ai-block::before {
+        content: '10%';
+        position: absolute; top: -14px; left: 24px;
+        background: var(--blue);
+        color: #fff;
+        padding: 4px 14px;
+        border-radius: 100px;
+        font-size: 13px; font-weight: 700;
+        font-family: 'Space Mono', monospace;
+    }
+    .ai-title {
+        font-size: 1.3rem; font-weight: 800;
+        color: var(--blue);
+        margin-bottom: 6px;
+    }
+    .ai-items {
+        display: flex; flex-direction: column; gap: 10px;
+    }
+    .a-item {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 16px;
+        background: rgba(84,117,229,0.06);
+        border: 1px solid rgba(84,117,229,0.1);
+        border-radius: 10px;
+        font-size: 0.85rem; color: var(--white);
+    }
+    .a-item .ico { font-size: 18px; flex-shrink: 0; color: var(--blue); display: flex; align-items: center; }
+    .a-item strong { color: var(--blue); }
+
+    /* Bottom takeaway */
+    .takeaway {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        animation: fadeUp 0.6s ease-out 0.3s both;
+    }
+    .tk {
+        background: var(--dark-card);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 12px;
+        padding: 18px 20px;
+        text-align: center;
+    }
+    .tk-val {
+        font-size: 1.4rem; font-weight: 800;
+        color: var(--blue);
+        font-family: 'Space Mono', monospace;
+        margin-bottom: 4px;
+    }
+    .tk-label { font-size: 0.8rem; color: var(--gray); }
+
+    @keyframes fadeUp {
+        from { opacity:0; transform:translateY(20px); }
+        to { opacity:1; transform:translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+        .slide { padding: 40px 24px 30px; }
+        .arch-container { grid-template-columns: 1fr; }
+        .arrow-divider { flex-direction: row; }
+        .arrow-line { width: 60px; height: 2px; background: linear-gradient(to right, rgba(84,117,229,0.3), rgba(84,117,229,0.05)); }
+    }
+</style>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+<div class="slide">
+    <div class="header">
+        <div class="tag"><i class="ri-shield-check-line"></i> Core Architecture</div>
+        <h2>Arsitektur <span>90/10</span> — Logic Over Magic</h2>
+    </div>
+
+    <div class="arch-container">
+        <div class="logic-block">
+            <div class="block-title">Hardcoded Logic</div>
+            <div class="block-sub">Pasti benar 100% — tidak bisa hallucinate</div>
+            <div class="logic-items">
+                <div class="l-item"><span class="ico"><i class="ri-money-dollar-circle-line"></i></span> <strong>Pricing Engine</strong> — Harga selalu akurat</div>
+                <div class="l-item"><span class="ico"><i class="ri-box-3-line"></i></span> <strong>Stock Validation</strong> — Stok real-time sync</div>
+                <div class="l-item"><span class="ico"><i class="ri-lock-line"></i></span> <strong>Business Rules</strong> — SOP & kebijakan enforce</div>
+                <div class="l-item"><span class="ico"><i class="ri-forbid-line"></i></span> <strong>Fraud Prevention</strong> — Blokir otomatis</div>
+                <div class="l-item"><span class="ico"><i class="ri-bar-chart-box-line"></i></span> <strong>Auto Reporting</strong> — Data 100% akurat</div>
+            </div>
+        </div>
+
+        <div class="arrow-divider">
+            <div class="arrow-line"></div>
+            <div class="arrow-circle"><i class="ri-flashlight-line"></i></div>
+            <div class="arrow-line"></div>
+        </div>
+
+        <div class="ai-block">
+            <div class="ai-title">AI Communication</div>
+            <div class="block-sub">Bahasa natural — friendly & persuasif</div>
+            <div class="ai-items">
+                <div class="a-item"><span class="ico"><i class="ri-chat-3-line"></i></span> <strong>Natural Chat</strong> — Respons seperti manusia</div>
+                <div class="a-item"><span class="ico"><i class="ri-focus-3-line"></i></span> <strong>Intent Detection</strong> — Pahami maksud customer</div>
+                <div class="a-item"><span class="ico"><i class="ri-global-line"></i></span> <strong>Multi-Language</strong> — Bahasa lokal otomatis</div>
+                <div class="a-item"><span class="ico"><i class="ri-emotion-happy-line"></i></span> <strong>Tone Matching</strong> — Sesuai brand voice</div>
+                <div class="a-item"><span class="ico"><i class="ri-refresh-line"></i></span> <strong>Fallback Smart</strong> — Escalation tepat waktu</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="takeaway">
+        <div class="tk">
+            <div class="tk-val">0%</div>
+            <div class="tk-label">Pricing Hallucination</div>
+        </div>
+        <div class="tk">
+            <div class="tk-val">100%</div>
+            <div class="tk-label">Business Rules Enforced</div>
+        </div>
+        <div class="tk">
+            <div class="tk-val">24/7</div>
+            <div class="tk-label">Always-On Reliability</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --blue: #5475E5; --dark: #0a0e1a; --dark-card: #111627;
+        --white: #f0f2f8; --gray: #7a8299; --red: #EF4444;
+        --red-soft: rgba(239,68,68,0.1); --amber: #F59E0B;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { width:100%; height:100%; overflow:hidden; font-family:'Sora',sans-serif; background:var(--dark); }
+
+    .slide {
+        width:100%; height:100vh;
+        display:flex; flex-direction:column;
+        padding: 60px 80px 50px;
+        position:relative; overflow:hidden;
+    }
+
+    .bg-accent {
+        position:absolute; top:-200px; right:-200px;
+        width:500px; height:500px;
+        background: radial-gradient(circle, rgba(239,68,68,0.08), transparent 70%);
+        z-index:0;
+    }
+
+    .header {
+        position:relative; z-index:1;
+        margin-bottom: 40px;
+        animation: fadeUp 0.6s ease-out both;
+    }
+    .tag {
+        display:inline-flex; align-items:center; gap:8px;
+        padding: 6px 14px;
+        background: var(--red-soft);
+        border: 1px solid rgba(239,68,68,0.2);
+        border-radius: 100px;
+        font-size: 12px; font-weight: 600;
+        color: var(--red);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+    h2 {
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 800; color: var(--white);
+        letter-spacing: -0.02em; line-height: 1.15;
+    }
+    h2 span { color: var(--red); }
+
+    .grid {
+        position:relative; z-index:1;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        flex: 1;
+        align-content: start;
+    }
+
+    .card {
+        background: var(--dark-card);
+        border: 1px solid rgba(239,68,68,0.08);
+        border-radius: 16px;
+        padding: 28px 24px;
+        transition: all 0.3s;
+        opacity: 0;
+        animation: fadeUp 0.6s ease-out both;
+    }
+    .card:nth-child(1) { animation-delay: 0.15s; }
+    .card:nth-child(2) { animation-delay: 0.25s; }
+    .card:nth-child(3) { animation-delay: 0.35s; }
+    .card:nth-child(4) { animation-delay: 0.45s; }
+
+    .card:hover { border-color: rgba(239,68,68,0.3); transform: translateY(-4px); }
+
+    .stat {
+        font-size: 2.4rem; font-weight: 800;
+        color: var(--red);
+        font-family: 'Space Mono', monospace;
+        margin-bottom: 8px;
+    }
+    .card h3 {
+        font-size: 1.05rem; font-weight: 700;
+        color: var(--white);
+        margin-bottom: 10px;
+    }
+    .card p {
+        font-size: 0.85rem; color: var(--gray);
+        line-height: 1.6;
+    }
+
+    .bottom-bar {
+        position:relative; z-index:1;
+        margin-top: 28px;
+        background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(245,158,11,0.06));
+        border: 1px solid rgba(239,68,68,0.1);
+        border-radius: 14px;
+        padding: 20px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        animation: fadeUp 0.6s ease-out 0.55s both;
+    }
+    .bottom-bar p {
+        font-size: 0.95rem; color: var(--gray); line-height: 1.5;
+    }
+    .bottom-bar strong {
+        font-size: 1.15rem; color: var(--white);
+        display: block; margin-top: 4px;
+    }
+
+    @keyframes fadeUp {
+        from { opacity:0; transform:translateY(20px); }
+        to { opacity:1; transform:translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+        .slide { padding: 40px 32px 30px; }
+        .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+</style>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+<div class="slide">
+    <div class="bg-accent"></div>
+
+    <div class="header">
+        <div class="tag"><i class="ri-alert-triangle-line"></i> Pain Points</div>
+        <h2>Masalah yang <span>Menghambat</span><br>Pertumbuhan Bisnis Anda</h2>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="stat">20-30%</div>
+            <h3>Profit Leak</h3>
+            <p>Biaya operasional bocor setiap tahun. Manual process & data terisolasi membuat bisnis hemorrhage profit.</p>
+        </div>
+        <div class="card">
+            <div class="stat">40%</div>
+            <h3>CEO Time Trap</h3>
+            <p>Waktu Anda habis untuk laporan manual. CEO seharusnya strategi — bukan tenggelam di Excel & WhatsApp.</p>
+        </div>
+        <div class="card">
+            <div class="stat">95%</div>
+            <h3>AI Failure Rate</h3>
+            <p>Project AI gagal memberikan ROI. Agency jual "AI magic", Anda dapat chatbot yang salah hitung harga.</p>
+        </div>
+        <div class="card">
+            <div class="stat">100%</div>
+            <h3>Knowledge Leak</h3>
+            <p>Karyawan resign, knowledge ikut pergi. SOP ada di kepala orang, bukan di sistem.</p>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <div>
+            <p>Setiap bulan Anda delay, kompetitor AI-driven mendapat advantage 20-30%.</p>
+            <strong>Ada cara yang lebih baik. →</strong>
+        </div>
+    </div>
+</div>
+</body>
+</html>

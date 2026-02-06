@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --blue: #5475E5; --dark: #0a0e1a; --dark-card: #111627;
+        --white: #f0f2f8; --gray: #7a8299; --green: #10B981;
+        --red: #EF4444; --amber: #F59E0B;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { width:100%; height:100%; overflow:hidden; font-family:'Sora',sans-serif; background:var(--dark); }
+
+    .slide {
+        width:100%; height:100vh;
+        display:flex; flex-direction:column;
+        padding: 44px 80px 36px;
+        position:relative; overflow:hidden;
+    }
+
+    .header {
+        text-align:center;
+        margin-bottom: 28px;
+        animation: fadeUp 0.6s ease-out both;
+    }
+    .tag {
+        display:inline-flex; align-items:center; gap:8px;
+        padding: 6px 14px;
+        background: rgba(16,185,129,0.1);
+        border: 1px solid rgba(16,185,129,0.2);
+        border-radius: 100px;
+        font-size: 12px; font-weight: 600;
+        color: var(--green);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+    h2 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 800; color: var(--white);
+        letter-spacing: -0.02em;
+    }
+
+    /* Metrics bar */
+    .metrics-bar {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+        animation: fadeUp 0.6s ease-out 0.1s both;
+    }
+    .metric {
+        background: linear-gradient(135deg, var(--blue), #3B5AC2);
+        border-radius: 12px;
+        padding: 16px 12px;
+        text-align: center;
+    }
+    .metric-val {
+        font-size: 1.6rem; font-weight: 800;
+        color: #fff;
+        font-family: 'Space Mono', monospace;
+    }
+    .metric-label {
+        font-size: 0.7rem; color: rgba(255,255,255,0.75);
+        margin-top: 2px;
+    }
+
+    /* Case study cards */
+    .cases {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .case-card {
+        background: var(--dark-card);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 14px;
+        padding: 22px 24px;
+        display: flex; flex-direction: column;
+        transition: all 0.3s;
+        opacity: 0;
+        animation: fadeUp 0.5s ease-out both;
+    }
+    .case-card:nth-child(1) { animation-delay: 0.15s; }
+    .case-card:nth-child(2) { animation-delay: 0.22s; }
+    .case-card:nth-child(3) { animation-delay: 0.29s; }
+    .case-card:nth-child(4) { animation-delay: 0.36s; }
+    .case-card:hover { border-color: rgba(84,117,229,0.3); transform: translateY(-3px); }
+
+    .case-label {
+        font-size: 10px; font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        padding: 3px 8px;
+        border-radius: 4px;
+        width: fit-content;
+    }
+    .case-label.rd { background: rgba(245,158,11,0.12); color: var(--amber); }
+    .case-label.kb { background: rgba(84,117,229,0.12); color: var(--blue); }
+    .case-label.sales { background: rgba(16,185,129,0.12); color: var(--green); }
+    .case-label.hr { background: rgba(139,92,246,0.12); color: #8B5CF6; }
+
+    .case-card h3 {
+        font-size: 0.95rem; font-weight: 700;
+        color: var(--white);
+        margin-bottom: 8px;
+        line-height: 1.3;
+    }
+    .case-card p {
+        font-size: 0.78rem; color: var(--gray);
+        line-height: 1.5; flex: 1;
+    }
+
+    .case-results {
+        display: flex; gap: 12px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .cr {
+        text-align: center; flex: 1;
+    }
+    .cr-val {
+        font-size: 1.15rem; font-weight: 800;
+        font-family: 'Space Mono', monospace;
+    }
+    .cr-val.green { color: var(--green); }
+    .cr-val.blue { color: var(--blue); }
+    .cr-val.amber { color: var(--amber); }
+    .cr-label {
+        font-size: 0.65rem; color: var(--gray);
+        margin-top: 2px;
+    }
+
+    @keyframes fadeUp {
+        from { opacity:0; transform:translateY(18px); }
+        to { opacity:1; transform:translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+        .slide { padding: 36px 24px 28px; }
+        .metrics-bar { grid-template-columns: repeat(3, 1fr); }
+        .cases { grid-template-columns: 1fr; }
+    }
+</style>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+<div class="slide">
+    <div class="header">
+        <div class="tag"><i class="ri-trophy-line"></i> Proven Results</div>
+        <h2>Case Studies — Real Impact, Real Numbers</h2>
+    </div>
+
+    <div class="metrics-bar">
+        <div class="metric">
+            <div class="metric-val">10+</div>
+            <div class="metric-label">Tahun Experience</div>
+        </div>
+        <div class="metric">
+            <div class="metric-val">90%</div>
+            <div class="metric-label">Cost Reduction</div>
+        </div>
+        <div class="metric">
+            <div class="metric-val">3,800+</div>
+            <div class="metric-label">CEO Reached</div>
+        </div>
+        <div class="metric">
+            <div class="metric-val">6 bln</div>
+            <div class="metric-label">ROI Guarantee</div>
+        </div>
+        <div class="metric">
+            <div class="metric-val">100%</div>
+            <div class="metric-label">Success Rate</div>
+        </div>
+    </div>
+
+    <div class="cases">
+        <div class="case-card">
+            <div class="case-label rd">R&D Transformation</div>
+            <h3>Hijacket: AI Image Generation untuk R&D</h3>
+            <p>Biaya photoshoot Rp 20 Juta per koleksi dengan timeline 2 minggu — dipangkas drastis dengan AI image generation + quality control ketat.</p>
+            <div class="case-results">
+                <div class="cr"><div class="cr-val green">90%</div><div class="cr-label">Cost Cut</div></div>
+                <div class="cr"><div class="cr-val blue">85%</div><div class="cr-label">Faster Timeline</div></div>
+                <div class="cr"><div class="cr-val amber">10x</div><div class="cr-label">Efisiensi</div></div>
+            </div>
+        </div>
+
+        <div class="case-card">
+            <div class="case-label kb">Knowledge Management</div>
+            <h3>AI Assistant untuk Onboarding</h3>
+            <p>Tim baru langsung produktif dengan AI Assistant yang di-inject knowledge base lengkap. Semua divisi didampingi 24/7.</p>
+            <div class="case-results">
+                <div class="cr"><div class="cr-val green">80%</div><div class="cr-label">Faster Onboard</div></div>
+                <div class="cr"><div class="cr-val blue">24/7</div><div class="cr-label">Access</div></div>
+                <div class="cr"><div class="cr-val amber">100%</div><div class="cr-label">Coverage</div></div>
+            </div>
+        </div>
+
+        <div class="case-card">
+            <div class="case-label sales">Sales Performance</div>
+            <h3>Real-time Sales Dashboard</h3>
+            <p>Sales leader dapat data performa instan setiap pagi. Auto-generate report, ranking sales, analisis best-seller.</p>
+            <div class="case-results">
+                <div class="cr"><div class="cr-val green">Real-time</div><div class="cr-label">Reporting</div></div>
+                <div class="cr"><div class="cr-val blue">90%</div><div class="cr-label">Faster Decision</div></div>
+                <div class="cr"><div class="cr-val amber">100%</div><div class="cr-label">Akurasi</div></div>
+            </div>
+        </div>
+
+        <div class="case-card">
+            <div class="case-label hr">HR Automation</div>
+            <h3>Automated Attendance & Payroll</h3>
+            <p>Proses payroll dari 3-5 hari menjadi 1 hari. Auto-calculate gaji, lembur, potongan, bonus — terintegrasi penuh.</p>
+            <div class="case-results">
+                <div class="cr"><div class="cr-val green">80%</div><div class="cr-label">Time Saved</div></div>
+                <div class="cr"><div class="cr-val blue">100%</div><div class="cr-label">Akurasi</div></div>
+                <div class="cr"><div class="cr-val amber">95%</div><div class="cr-label">Less Admin</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --blue: #5475E5; --blue-dark: #3B5AC2; --dark: #0a0e1a;
+        --dark-card: #111627; --dark-surface: #161b2e;
+        --white: #f0f2f8; --gray: #7a8299; --green: #10B981;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { width:100%; height:100%; overflow:hidden; font-family:'Sora',sans-serif; background:var(--dark); }
+
+    .slide {
+        width:100%; height:100vh;
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        position:relative; overflow:hidden;
+    }
+
+    .left {
+        display:flex; flex-direction:column;
+        justify-content:center;
+        padding: 60px 50px 60px 80px;
+        position:relative; z-index:1;
+    }
+
+    .tag {
+        display:inline-flex; align-items:center; gap:8px;
+        padding: 6px 14px;
+        background: rgba(84,117,229,0.1);
+        border: 1px solid rgba(84,117,229,0.2);
+        border-radius: 100px;
+        font-size: 12px; font-weight: 600;
+        color: var(--blue);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        width: fit-content;
+        animation: fadeUp 0.6s ease-out both;
+    }
+
+    h2 {
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        font-weight: 800; color: var(--white);
+        letter-spacing: -0.02em; line-height: 1.12;
+        margin-bottom: 24px;
+        animation: fadeUp 0.6s ease-out 0.1s both;
+    }
+    h2 span { color: var(--blue); }
+
+    .desc {
+        font-size: 1.05rem; color: var(--gray);
+        line-height: 1.7; margin-bottom: 36px;
+        max-width: 480px;
+        animation: fadeUp 0.6s ease-out 0.2s both;
+    }
+    .desc strong { color: var(--white); }
+
+    .highlight-box {
+        background: var(--dark-card);
+        border: 1px solid rgba(84,117,229,0.15);
+        border-left: 3px solid var(--blue);
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 28px;
+        animation: fadeUp 0.6s ease-out 0.3s both;
+    }
+    .highlight-box p {
+        font-size: 1rem; color: var(--white);
+        font-weight: 600; line-height: 1.5;
+    }
+    .highlight-box p span { color: var(--blue); }
+
+    .values-row {
+        display: flex; gap: 16px;
+        animation: fadeUp 0.6s ease-out 0.4s both;
+    }
+    .val {
+        display: flex; align-items: center; gap: 8px;
+        padding: 10px 16px;
+        background: rgba(84,117,229,0.06);
+        border: 1px solid rgba(84,117,229,0.1);
+        border-radius: 10px;
+        font-size: 13px; font-weight: 600;
+        color: var(--white);
+    }
+    .val-icon { color: var(--green); font-size: 16px; }
+
+    /* RIGHT SIDE */
+    .right {
+        display:flex; align-items:center; justify-content:center;
+        position:relative;
+        padding: 60px;
+    }
+
+    .orbit-container {
+        width: 380px; height: 380px;
+        position: relative;
+        animation: fadeUp 0.8s ease-out 0.2s both;
+    }
+
+    /* Central brain */
+    .center-node {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 140px; height: 140px;
+        background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+        border-radius: 50%;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        box-shadow: 0 0 60px rgba(84,117,229,0.3), inset 0 0 30px rgba(255,255,255,0.05);
+        z-index: 10;
+    }
+    .center-node span:first-child {
+        font-size: 36px; margin-bottom: 4px;
+        display: flex; align-items: center; justify-content: center;
+        color: rgba(255,255,255,0.95);
+    }
+    .center-node span:last-child {
+        font-size: 12px; font-weight: 700;
+        color: rgba(255,255,255,0.9);
+        letter-spacing: 2px;
+    }
+
+    /* Orbit ring */
+    .orbit-ring {
+        position: absolute; inset: 0;
+        border: 1px dashed rgba(84,117,229,0.15);
+        border-radius: 50%;
+        animation: spinSlow 30s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .orbit-ring-2 {
+        position: absolute;
+        top: -30px; left: -30px; right: -30px; bottom: -30px;
+        border: 1px dashed rgba(84,117,229,0.08);
+        border-radius: 50%;
+        animation: spinSlow 45s linear infinite reverse;
+    }
+
+    /* Satellite nodes */
+    .sat {
+        position: absolute;
+        width: 80px; height: 80px;
+        background: var(--dark-card);
+        border: 1px solid rgba(84,117,229,0.2);
+        border-radius: 14px;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        gap: 4px;
+        font-size: 10px; font-weight: 600;
+        color: var(--white);
+        transition: all 0.3s;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .sat:hover { border-color: var(--blue); transform: scale(1.1); }
+    .sat-icon { font-size: 20px; }
+
+    .sat-1 { top: -10px; left: 50%; transform: translateX(-50%); }
+    .sat-2 { top: 50%; right: -10px; transform: translateY(-50%); }
+    .sat-3 { bottom: -10px; left: 50%; transform: translateX(-50%); }
+    .sat-4 { top: 50%; left: -10px; transform: translateY(-50%); }
+    .sat-5 { top: 10%; right: 5%; }
+    .sat-6 { bottom: 10%; left: 5%; }
+
+    @keyframes fadeUp {
+        from { opacity:0; transform:translateY(20px); }
+        to { opacity:1; transform:translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+        .slide { grid-template-columns: 1fr; }
+        .right { display: none; }
+        .left { padding: 40px 32px; }
+    }
+</style>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+<div class="slide">
+    <div class="left">
+        <div class="tag"><i class="ri-sparkle-line"></i> Our Solution</div>
+        <h2>Apa itu <span>Flexeet</span>?</h2>
+        <p class="desc">
+            Flexeet adalah <strong>Business Logic Advisor</strong> — kami membangun <strong>"otak"</strong> yang mengontrol AI Anda. Memastikan setiap keputusan bisnis <strong>akurat</strong>, setiap proses <strong>efisien</strong>, dan setiap rupiah <strong>terukur</strong>.
+        </p>
+
+        <div class="highlight-box">
+            <p>Kami tidak sekadar pasang chatbot.<br>Kami merancang <span>arsitektur sistem</span> yang membuat AI Anda <span>tidak bisa ngaco</span>.</p>
+        </div>
+
+        <div class="values-row">
+            <div class="val"><span class="val-icon"><i class="ri-diamond-fill"></i></span> Profit Over Hype</div>
+            <div class="val"><span class="val-icon"><i class="ri-diamond-fill"></i></span> Logic Over Magic</div>
+            <div class="val"><span class="val-icon"><i class="ri-diamond-fill"></i></span> Battle-Tested</div>
+        </div>
+    </div>
+
+    <div class="right">
+        <div class="orbit-container">
+            <div class="orbit-ring"></div>
+            <div class="orbit-ring-2"></div>
+
+            <div class="center-node">
+                <span><i class="ri-brain-line"></i></span>
+                <span>FLEXEET</span>
+            </div>
+
+            <div class="sat sat-1"><span class="sat-icon"><i class="ri-chat-3-line"></i></span> CS AI</div>
+            <div class="sat sat-2"><span class="sat-icon"><i class="ri-bar-chart-box-line"></i></span> Report</div>
+            <div class="sat sat-3"><span class="sat-icon"><i class="ri-team-line"></i></span> HR Auto</div>
+            <div class="sat sat-4"><span class="sat-icon"><i class="ri-box-3-line"></i></span> Stock</div>
+            <div class="sat sat-5"><span class="sat-icon"><i class="ri-shield-check-line"></i></span> Guardian</div>
+            <div class="sat sat-6"><span class="sat-icon"><i class="ri-focus-3-line"></i></span> Sales</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

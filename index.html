@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEXEET — Business Logic Advisor Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #5475E5;
+            --blue-dark: #3B5AC2;
+            --blue-glow: rgba(84, 117, 229, 0.4);
+            --dark: #0a0e1a;
+            --dark-card: #111627;
+            --dark-surface: #161b2e;
+            --white: #f0f2f8;
+            --gray: #7a8299;
+            --green: #10B981;
+            --coral: #F96167;
+            --amber: #F59E0B;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background: var(--dark);
+            font-family: 'Sora', sans-serif;
+        }
+
+        /* ========== SLIDE ENGINE ========== */
+        #deck {
+            position: relative;
+            width: 100vw; height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide-frame {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(0.92) translateX(80px);
+            transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .slide-frame.active {
+            opacity: 1;
+            transform: scale(1) translateX(0);
+            pointer-events: auto;
+            z-index: 10;
+        }
+        .slide-frame.exit-left {
+            opacity: 0;
+            transform: scale(0.92) translateX(-80px);
+            z-index: 5;
+        }
+        .slide-frame.exit-right {
+            opacity: 0;
+            transform: scale(0.92) translateX(80px);
+            z-index: 5;
+        }
+
+        .slide-frame iframe {
+            width: 100%; height: 100%;
+            border: none; background: var(--dark);
+        }
+
+        /* ========== PROGRESS BAR ========== */
+        #progressBar {
+            position: fixed; top: 0; left: 0;
+            height: 3px; z-index: 200;
+            background: linear-gradient(90deg, var(--blue), var(--green), var(--blue));
+            background-size: 300% 100%;
+            animation: gradShift 4s ease infinite;
+            transition: width 0.5s cubic-bezier(.22,1,.36,1);
+            box-shadow: 0 0 12px var(--blue-glow);
+        }
+        @keyframes gradShift {
+            0%,100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* ========== NAV PILL ========== */
+        #navPill {
+            position: fixed; bottom: 28px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            display: flex; align-items: center; gap: 6px;
+            padding: 8px 14px;
+            background: rgba(17, 22, 39, 0.75);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(84, 117, 229, 0.15);
+            border-radius: 60px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            transition: opacity 0.3s;
+        }
+        #navPill.hidden { opacity: 0; pointer-events: none; }
+
+        .nav-btn {
+            background: transparent; border: none;
+            color: var(--gray); width: 40px; height: 40px;
+            border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s;
+            font-size: 18px;
+        }
+        .nav-btn:hover:not(:disabled) { color: var(--blue); background: rgba(84,117,229,0.1); }
+        .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+        .nav-btn i { font-size: 1.2rem; }
+
+        #slideNum {
+            color: var(--gray); font-size: 12px;
+            min-width: 56px; text-align: center;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 1px;
+        }
+        #slideNum .cur { color: var(--white); font-weight: 700; }
+
+        /* ========== SIDE DOTS ========== */
+        #sideDots {
+            position: fixed; right: 20px; top: 50%;
+            transform: translateY(-50%);
+            z-index: 200;
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .sdot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .sdot:hover { background: rgba(255,255,255,0.3); transform: scale(1.4); }
+        .sdot.on {
+            background: var(--blue);
+            box-shadow: 0 0 8px var(--blue-glow);
+        }
+        .sdot .tip {
+            position: absolute; right: 20px; top: 50%;
+            transform: translateY(-50%); white-space: nowrap;
+            background: var(--dark-card); color: var(--white);
+            padding: 4px 10px; border-radius: 6px;
+            font-size: 11px; opacity: 0; pointer-events: none;
+            transition: opacity 0.2s;
+            border: 1px solid rgba(84,117,229,0.2);
+        }
+        .sdot:hover .tip { opacity: 1; }
+
+        /* ========== CORNER LOGO ========== */
+        #cornerLogo {
+            position: fixed; top: 20px; left: 24px;
+            z-index: 200;
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 700; font-size: 14px;
+            color: rgba(255,255,255,0.25);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        #cornerLogo img { height: 22px; opacity: 0.4; }
+
+        /* ========== HELP BTN ========== */
+        #helpBtn {
+            position: fixed; top: 20px; right: 20px;
+            z-index: 200;
+            background: transparent; border: none;
+            color: rgba(255,255,255,0.2);
+            width: 36px; height: 36px; border-radius: 50%;
+            cursor: pointer; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        #helpBtn:hover { color: var(--blue); background: rgba(84,117,229,0.1); }
+
+        #helpPanel {
+            position: fixed; top: 64px; right: 20px;
+            z-index: 200;
+            background: rgba(17,22,39,0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(84,117,229,0.15);
+            border-radius: 14px;
+            padding: 20px;
+            max-width: 280px;
+            opacity: 0; pointer-events: none;
+            transform: translateY(-8px);
+            transition: all 0.3s cubic-bezier(.22,1,.36,1);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+        }
+        #helpPanel.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        #helpPanel h4 { color: var(--blue); font-size: 13px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+        .hrow {
+            display: flex; align-items: center; gap: 10px;
+            padding: 6px 0; font-size: 12px; color: var(--gray);
+        }
+        .hkey {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 2px 8px; border-radius: 4px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px; color: var(--white);
+            min-width: 28px; text-align: center;
+        }
+
+        /* ========== FULLSCREEN BTN ========== */
+        #fsBtn {
+            position: fixed; bottom: 28px; right: 24px;
+            z-index: 200;
+            background: transparent; border: none;
+            color: rgba(255,255,255,0.2);
+            width: 42px; height: 42px; border-radius: 50%;
+            cursor: pointer; font-size: 18px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        #fsBtn:hover { color: var(--blue); background: rgba(84,117,229,0.1); }
+
+        /* ========== MOBILE ========== */
+        @media (max-width: 768px) {
+            #sideDots { display: none; }
+            #navPill { bottom: 16px; padding: 6px 10px; }
+            #cornerLogo { font-size: 11px; top: 12px; left: 14px; }
+            #cornerLogo img { height: 18px; }
+        }
+
+        /* ========== LOADING ========== */
+        .slide-loader {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--dark);
+            color: var(--blue); font-size: 24px;
+            z-index: 2;
+        }
+        .slide-loader i { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="deck"></div>
+
+    <!-- Progress Bar -->
+    <div id="progressBar"></div>
+
+    <!-- Corner Logo -->
+    <div id="cornerLogo">
+        <img src="https://flxr2.com/Flexeet/Icon%20Flexeet.png" alt="F">
+        FLEXEET
+    </div>
+
+    <!-- Side Dots -->
+    <div id="sideDots"></div>
+
+    <!-- Nav Pill -->
+    <div id="navPill">
+        <button class="nav-btn" id="btnPrev" title="Previous"><i class="ri-arrow-left-s-line"></i></button>
+        <div id="slideNum"><span class="cur">01</span> / 10</div>
+        <button class="nav-btn" id="btnNext" title="Next"><i class="ri-arrow-right-s-line"></i></button>
+    </div>
+
+    <!-- Fullscreen -->
+    <button id="fsBtn" title="Fullscreen (F)"><i class="ri-fullscreen-line"></i></button>
+
+    <!-- Help -->
+    <button id="helpBtn"><i class="ri-question-line"></i></button>
+    <div id="helpPanel">
+        <h4><i class="ri-keyboard-box-line"></i> Navigation</h4>
+        <div class="hrow"><span class="hkey">→</span> or <span class="hkey">Space</span> Next slide</div>
+        <div class="hrow"><span class="hkey">←</span> Previous slide</div>
+        <div class="hrow"><span class="hkey">F</span> Fullscreen</div>
+        <div class="hrow"><span class="hkey">1-9</span> Jump to slide</div>
+        <div class="hrow"><span class="hkey">Swipe</span> Mobile gesture</div>
+    </div>
+
+    <script>
+        // ===== SLIDE MANIFEST =====
+        const SLIDES = [
+            { file: '01-cover.html', title: 'Cover' },
+            { file: '02-problem.html', title: 'The Problem' },
+            { file: '03-what-is-flexeet.html', title: 'What is Flexeet' },
+            { file: '04-architecture.html', title: '90/10 Architecture' },
+            { file: '05-powers.html', title: 'Flexeet Powers' },
+            { file: '06-product-cekat-pilot.html', title: 'Cekat Pilot' },
+            { file: '07-product-onthetok.html', title: 'Onthetok' },
+            { file: '08-product-aiceo.html', title: 'AI CEO' },
+            { file: '09-case-study.html', title: 'Case Studies' },
+            { file: '10-cta.html', title: 'Let\'s Talk' },
+        ];
+
+        let cur = 0;
+        let transitioning = false;
+        const deck = document.getElementById('deck');
+        const bar = document.getElementById('progressBar');
+        const numEl = document.getElementById('slideNum');
+        const dots = document.getElementById('sideDots');
+        const prevBtn = document.getElementById('btnPrev');
+        const nextBtn = document.getElementById('btnNext');
+
+        // Build frames
+        SLIDES.forEach((s, i) => {
+            // Frame
+            const f = document.createElement('div');
+            f.className = 'slide-frame' + (i === 0 ? ' active' : '');
+            f.innerHTML = `
+                <div class="slide-loader"><i class="ri-loader-4-line"></i></div>
+                <iframe src="${s.file}" loading="${i < 2 ? 'eager' : 'lazy'}" onload="this.previousElementSibling.style.display='none'"></iframe>
+            `;
+            deck.appendChild(f);
+
+            // Dot
+            const d = document.createElement('div');
+            d.className = 'sdot' + (i === 0 ? ' on' : '');
+            d.innerHTML = `<span class="tip">${s.title}</span>`;
+            d.onclick = () => go(i);
+            dots.appendChild(d);
+        });
+
+        function updateUI() {
+            const n = SLIDES.length;
+            numEl.innerHTML = `<span class="cur">${String(cur+1).padStart(2,'0')}</span> / ${String(n).padStart(2,'0')}`;
+            bar.style.width = ((cur+1)/n*100) + '%';
+            prevBtn.disabled = cur === 0;
+            nextBtn.disabled = cur === n-1;
+            document.querySelectorAll('.sdot').forEach((d,i) => d.classList.toggle('on', i===cur));
+        }
+
+        function go(idx) {
+            if (idx < 0 || idx >= SLIDES.length || idx === cur || transitioning) return;
+            transitioning = true;
+            const frames = document.querySelectorAll('.slide-frame');
+            const old = frames[cur];
+            const nxt = frames[idx];
+            const fwd = idx > cur;
+
+            // Set start position for incoming
+            nxt.style.transition = 'none';
+            nxt.style.transform = `scale(0.92) translateX(${fwd ? 80 : -80}px)`;
+            nxt.style.opacity = '0';
+            nxt.offsetHeight; // reflow
+            nxt.style.transition = '';
+
+            old.classList.remove('active');
+            old.classList.add(fwd ? 'exit-left' : 'exit-right');
+
+            nxt.style.transform = '';
+            nxt.style.opacity = '';
+            nxt.classList.add('active');
+
+            cur = idx;
+            updateUI();
+
+            setTimeout(() => {
+                old.classList.remove('exit-left','exit-right');
+                transitioning = false;
+            }, 550);
+        }
+
+        function next() { go(cur + 1); }
+        function prev() { go(cur - 1); }
+
+        prevBtn.onclick = prev;
+        nextBtn.onclick = next;
+
+        // Keyboard
+        document.addEventListener('keydown', e => {
+            switch(e.key) {
+                case 'ArrowRight': case ' ': e.preventDefault(); next(); break;
+                case 'ArrowLeft': e.preventDefault(); prev(); break;
+                case 'ArrowDown': e.preventDefault(); next(); break;
+                case 'ArrowUp': e.preventDefault(); prev(); break;
+                case 'f': case 'F': toggleFS(); break;
+                case 'Home': e.preventDefault(); go(0); break;
+                case 'End': e.preventDefault(); go(SLIDES.length-1); break;
+                default:
+                    const n = parseInt(e.key);
+                    if (n >= 1 && n <= 9 && n <= SLIDES.length) go(n-1);
+            }
+        });
+
+        // Touch
+        let tx = 0;
+        deck.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, {passive:true});
+        deck.addEventListener('touchend', e => {
+            const diff = tx - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 50) diff > 0 ? next() : prev();
+        }, {passive:true});
+
+        // Wheel
+        let wt;
+        deck.addEventListener('wheel', e => {
+            clearTimeout(wt);
+            wt = setTimeout(() => { e.deltaY > 30 ? next() : e.deltaY < -30 ? prev() : null; }, 60);
+        }, {passive:true});
+
+        // Fullscreen
+        function toggleFS() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+                document.getElementById('fsBtn').innerHTML = '<i class="ri-fullscreen-exit-line"></i>';
+            } else {
+                document.exitFullscreen();
+                document.getElementById('fsBtn').innerHTML = '<i class="ri-fullscreen-line"></i>';
+            }
+        }
+        document.getElementById('fsBtn').onclick = toggleFS;
+        document.addEventListener('fullscreenchange', () => {
+            document.getElementById('fsBtn').innerHTML = document.fullscreenElement
+                ? '<i class="ri-fullscreen-exit-line"></i>'
+                : '<i class="ri-fullscreen-line"></i>';
+        });
+
+        // Help
+        const hp = document.getElementById('helpPanel');
+        document.getElementById('helpBtn').onclick = () => hp.classList.toggle('show');
+        document.addEventListener('click', e => {
+            if (!document.getElementById('helpBtn').contains(e.target) && !hp.contains(e.target))
+                hp.classList.remove('show');
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>

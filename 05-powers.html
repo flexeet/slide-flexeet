@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --blue: #5475E5; --dark: #0a0e1a; --dark-card: #111627;
+        --white: #f0f2f8; --gray: #7a8299; --green: #10B981;
+        --amber: #F59E0B; --coral: #F96167;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { width:100%; height:100%; overflow:hidden; font-family:'Sora',sans-serif; background:var(--dark); }
+
+    .slide {
+        width:100%; height:100vh;
+        display:flex; flex-direction:column;
+        padding: 50px 80px 40px;
+        position:relative; overflow:hidden;
+    }
+
+    .bg-glow {
+        position:absolute; top:50%; left:50%;
+        transform: translate(-50%,-50%);
+        width: 600px; height: 600px;
+        background: radial-gradient(circle, rgba(84,117,229,0.06), transparent 70%);
+        z-index: 0;
+    }
+
+    .header {
+        text-align:center; position:relative; z-index:1;
+        margin-bottom: 36px;
+        animation: fadeUp 0.6s ease-out both;
+    }
+    .tag {
+        display:inline-flex; align-items:center; gap:8px;
+        padding: 6px 14px;
+        background: rgba(84,117,229,0.1);
+        border: 1px solid rgba(84,117,229,0.2);
+        border-radius: 100px;
+        font-size: 12px; font-weight: 600;
+        color: var(--blue);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+    }
+    h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 800; color: var(--white);
+        letter-spacing: -0.02em;
+    }
+    h2 span { color: var(--blue); }
+
+    .grid {
+        position:relative; z-index:1;
+        display:grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 18px;
+        flex: 1;
+    }
+
+    .power-card {
+        background: var(--dark-card);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 16px;
+        padding: 28px 24px;
+        display: flex; flex-direction: column;
+        transition: all 0.3s;
+        opacity: 0;
+        animation: fadeUp 0.5s ease-out both;
+    }
+    .power-card:hover { border-color: var(--blue); transform: translateY(-4px); }
+
+    .power-card:nth-child(1) { animation-delay: 0.1s; }
+    .power-card:nth-child(2) { animation-delay: 0.17s; }
+    .power-card:nth-child(3) { animation-delay: 0.24s; }
+    .power-card:nth-child(4) { animation-delay: 0.31s; }
+    .power-card:nth-child(5) { animation-delay: 0.38s; }
+    .power-card:nth-child(6) { animation-delay: 0.45s; }
+
+    .pc-icon {
+        width: 44px; height: 44px;
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+    .pc-icon.green { background: rgba(16,185,129,0.12); color: var(--green); }
+    .pc-icon.blue { background: rgba(84,117,229,0.12); color: var(--blue); }
+    .pc-icon.amber { background: rgba(245,158,11,0.12); color: var(--amber); }
+    .pc-icon.coral { background: rgba(249,97,103,0.12); color: var(--coral); }
+
+    .power-card h3 {
+        font-size: 1.05rem; font-weight: 700;
+        color: var(--white);
+        margin-bottom: 8px;
+    }
+    .pc-sub {
+        font-size: 0.75rem; font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+    }
+    .pc-sub.green { color: var(--green); }
+    .pc-sub.blue { color: var(--blue); }
+    .pc-sub.amber { color: var(--amber); }
+    .pc-sub.coral { color: var(--coral); }
+
+    .power-card p {
+        font-size: 0.82rem; color: var(--gray);
+        line-height: 1.6; flex: 1;
+    }
+    .proof-tag {
+        margin-top: 12px;
+        display: flex; align-items: center; gap: 6px;
+        font-size: 0.75rem; color: var(--green);
+        padding: 6px 10px;
+        background: rgba(16,185,129,0.06);
+        border-radius: 8px;
+    }
+
+    @keyframes fadeUp {
+        from { opacity:0; transform:translateY(18px); }
+        to { opacity:1; transform:translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+        .slide { padding: 40px 24px 30px; }
+        .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+</style>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+<div class="slide">
+    <div class="bg-glow"></div>
+
+    <div class="header">
+        <div class="tag"><i class="ri-flashlight-line"></i> Differentiators</div>
+        <h2>Kenapa <span>Flexeet</span> Berbeda</h2>
+    </div>
+
+    <div class="grid">
+        <div class="power-card">
+            <div class="pc-icon coral"><i class="ri-fire-line"></i></div>
+            <div class="pc-sub coral">10 Tahun Pengalaman</div>
+            <h3>Battle-Tested, Bukan Bootcamp-Born</h3>
+            <p>Kami lahir dari membangun Hijacket dari nol — survive pandemi, menang perang marketplace.</p>
+            <div class="proof-tag"><i class="ri-check-line"></i> R&D Rp 20 Juta → Rp 2 Juta (90% cut)</div>
+        </div>
+
+        <div class="power-card">
+            <div class="pc-icon green"><i class="ri-shield-check-line"></i></div>
+            <div class="pc-sub green">Zero Hallucination</div>
+            <h3>Arsitektur 90/10</h3>
+            <p>90% keputusan di-hardcode (pasti benar). AI hanya 10% untuk komunikasi. Sistem tetap akurat meski AI layer down.</p>
+            <div class="proof-tag"><i class="ri-check-line"></i> 0% pricing hallucination rate</div>
+        </div>
+
+        <div class="power-card">
+            <div class="pc-icon blue"><i class="ri-focus-3-line"></i></div>
+            <div class="pc-sub blue">ROI Terukur</div>
+            <h3>Jaminan ROI 6 Bulan</h3>
+            <p>Setiap harga di-justify dengan kalkulator ROI sebelum Anda bayar. Benchmark: ROI 158-283%.</p>
+            <div class="proof-tag"><i class="ri-check-line"></i> Kalkulator ROI sebelum deal</div>
+        </div>
+
+        <div class="power-card">
+            <div class="pc-icon amber"><i class="ri-building-2-line"></i></div>
+            <div class="pc-sub amber">Engineering DNA</div>
+            <h3>Astra Manufacturing DNA</h3>
+            <p>Alumni Politeknik Astra — prinsip QCDSM Jepang tertanam. Standardize dulu, baru automate.</p>
+            <div class="proof-tag"><i class="ri-check-line"></i> Quality, Cost, Delivery, Safety, Morale</div>
+        </div>
+
+        <div class="power-card">
+            <div class="pc-icon green"><i class="ri-mic-line"></i></div>
+            <div class="pc-sub green">Industry Validated</div>
+            <h3>Speaker Cekat Innov '25</h3>
+            <p>Berdiri sejajar dengan Meta & Microsoft di depan 3,800+ CEO. Dipilih, bukan membayar.</p>
+            <div class="proof-tag"><i class="ri-check-line"></i> 3,800+ CEO attended</div>
+        </div>
+
+        <div class="power-card">
+            <div class="pc-icon blue"><i class="ri-lock-unlock-line"></i></div>
+            <div class="pc-sub blue">No Lock-In</div>
+            <h3>Owner Control 100%</h3>
+            <p>Data 100% milik Anda. Control panel di Google Sheets — tim maintain tanpa tergantung kami.</p>
+            <div class="proof-tag"><i class="ri-check-line"></i> Kami jual value, bukan dependency</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
